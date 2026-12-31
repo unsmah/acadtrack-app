@@ -1,0 +1,13 @@
+-- Demo structure only, no people. Run once, after the migrations.
+insert into universities(id,name,code) values ('10000000-0000-0000-0000-000000000001','Université Batna 1','UB1');
+insert into academic_years(id,university_id,label,starts_on,ends_on,is_current) values
+ ('20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','2026/2027','2026-09-01','2027-07-15',true);
+insert into semesters(id,university_id,academic_year_id,index,starts_on,ends_on) values
+ ('30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001',1,'2026-09-01','2027-01-31'),
+ ('30000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001',2,'2027-02-01','2027-07-15');
+insert into departments(id,university_id,name,code) values
+ ('40000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','Psychologie','PSY');
+insert into specialties(id,university_id,department_id,name,code,level) values
+ ('50000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000001','Psychologie Clinique','PC','L3');
+insert into groups(id,university_id,specialty_id,semester_id,name) values
+ ('60000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','50000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001','G1');

@@ -1,0 +1,18 @@
+@import url('../assets/css/theme.css');
+body { background: var(--bg-cool); }
+.bar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: .75rem 1rem; background: var(--card); border-bottom: 1px solid var(--border); }
+.bar span { flex: 1; color: var(--text-secondary); }
+main { max-width: 900px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow-sm); }
+h2 { font-size: 1.1rem; margin-bottom: .75rem; }
+form { display: grid; gap: .6rem; margin-block: .75rem; }
+label { display: grid; gap: .25rem; font-size: .875rem; }
+input, select, button { padding: .5rem .7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); }
+button { cursor: pointer; background: var(--primary); color: #fff; border: 0; }
+button:disabled { opacity: .6; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: start; padding: .5rem; border-bottom: 1px solid var(--border-light); }
+.muted { color: var(--text-secondary); }
+.toast { position: fixed; inset-inline: 1rem; bottom: 1rem; padding: .75rem 1rem; border-radius: var(--radius); background: #166534; color: #fff; z-index: 10; }
+.toast.bad { background: #991b1b; }
