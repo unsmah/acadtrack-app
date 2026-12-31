@@ -69,7 +69,7 @@ begin
 end $$;
 create trigger grades_audit after insert or update or delete on public.grades for each row execute function public.audit();
 create trigger attendance_audit after insert or update or delete on public.attendance for each row execute function public.audit();
-create function public.touch() returns trigger language plpgsql as $$ begin new.updated_at = now(); return new; end $$;
+create function public.touch() returns trigger language plpgsql set search_path = public as $$ begin new.updated_at = now(); return new; end $$;
 create trigger profiles_touch before update on public.profiles for each row execute function public.touch();
 
 -- Account provisioning (no browser ever holds a service-role key).
