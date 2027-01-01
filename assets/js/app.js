@@ -109,7 +109,7 @@
         localStorage.removeItem('acadtrack_demoMode');
         applySessionState(null);
         if (window.location.pathname.includes('-dashboard')) {
-          window.location.href = "/";
+          window.location.href = "index.html";
         }
       } else {
         const user = demoUsers[role];
@@ -119,10 +119,10 @@
         
         // Prototype dashboard redirection map
         const dashboardMap = {
-          student: "/student-dashboard",
-          teacher: "/teacher-dashboard",
-          admin: "/dept-admin-dashboard",
-          'platform-admin': "/platform-admin-dashboard"
+          student: "student-dashboard.html",
+          teacher: "teacher-dashboard.html",
+          admin: "dept-admin-dashboard.html",
+          'platform-admin': "dept-admin-dashboard.html"
         };
         
         if (window.location.pathname.includes('-dashboard')) {
@@ -136,7 +136,7 @@
       localStorage.removeItem('acadtrack_currentUser');
       localStorage.removeItem('acadtrack_demoMode');
       applySessionState(null);
-      window.location.href = "/";
+      window.location.href = "index.html";
     }
 
     function resetDemoSession() {

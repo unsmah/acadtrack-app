@@ -7,3 +7,5 @@ insert into auth.users values
  ('a0000000-0000-0000-0000-000000000001','head@test.dz'),('a0000000-0000-0000-0000-000000000002','teacher@test.dz'),
  ('a0000000-0000-0000-0000-000000000003','s1@test.dz'),('a0000000-0000-0000-0000-000000000004','s2@test.dz'),
  ('a0000000-0000-0000-0000-000000000005','stranger@test.dz');
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;

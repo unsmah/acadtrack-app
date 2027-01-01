@@ -38,5 +38,24 @@ select t_denied($$select * from modules$$);
 reset role; set role anon;
 select t_denied($$select * from profiles$$);
 select t_denied($$select has_role('dept_admin','10000000-0000-0000-0000-000000000001')$$);
+-- platform features
+select t_as(3) \g /dev/null
+select t_denied($$select * from requests$$);
+select t_denied($$select * from exams$$);
+select t_denied($$select * from session_checkins$$);
+select t_denied($$select checkin_code(gen_random_uuid())$$);
+select t_denied($$select open_checkin(gen_random_uuid())$$);
+select t_denied($$select check_in('AAAAAA')$$);
+select t_denied($$insert into messages(recipient_id,body) values ('a0000000-0000-0000-0000-000000000004','hi')$$);
+select t_denied($$insert into announcements(department_id,title,body) values ('40000000-0000-0000-0000-000000000001','x','y')$$);
+select t_denied($$insert into events(department_id,title,starts_on) values ('40000000-0000-0000-0000-000000000001','x','2027-01-01')$$);
+select t_denied($$update modules set syllabus='x'$$);
+select t_denied($$select admin_set_status('a0000000-0000-0000-0000-000000000002','disabled')$$);
+reset role; set role anon;
+select submit_request('contact','Visitor','v@x.dz') \g /dev/null
+select t_denied($$select * from requests$$);
+select t_denied($$insert into requests(kind,name,email) values ('contact','a','b@c.d')$$);
+select t_denied($$select * from messages$$);
+select t_denied($$select * from contacts()$$);
 reset role;
 \echo ALL SECURITY TESTS PASSED
